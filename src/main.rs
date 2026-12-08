@@ -106,6 +106,11 @@ fn main() -> Result<()> {
                     println!("No task with the ID: {}", id);
                 }
             } else {
+                todos.retain(|t| match print.filter {
+                    command::Filter::All => true,
+                    command::Filter::Done => t.done,
+                    command::Filter::Undone => !t.done,
+                });
                 help::print_tasks(&todos);
             }
         }

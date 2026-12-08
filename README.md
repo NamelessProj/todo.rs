@@ -28,7 +28,7 @@ $ todo_rs print
     Due Friday
 ```
 
-Adding, toggling and removing print nothing when they work. Use `print` to see the result.
+`add`, `edit`, `mark` and `remove` print nothing when they work. Use `print` to see the result.
 
 
 ## Commands
@@ -38,7 +38,7 @@ Adding, toggling and removing print nothing when they work. Use `print` to see t
 | `add <NAME>` | Add a task |
 | `edit <ID>` | Change a task's name, description or status |
 | `mark <ID>` | Mark a task as done or not done |
-| `print [ID]` | Show all taks or just one |
+| `print [ID]` | Show your taks, or just one |
 | `search` | Find tasks by ID or text |
 | `remove <ID>` | Delete a task |
 
@@ -50,13 +50,13 @@ A status is either `done` or `undone`.
 ```sh
 todo_rs add "Call the dentist"
 todo_rs add "Call the dentist" -d "Ask about Tuesday"
-todo_rs add "Water the planr" -s done       # already done
+todo_rs add "Water the plant" -s done       # already done
 ```
 
 New tasks are not done unless you say otherwise.
 
 
-## Edit A Task
+### Edit A Task
 
 ```sh
 todo_rs edit 1 --name "Buy oat milk"
@@ -65,7 +65,7 @@ todo_rs edit 1 -s undone
 todo_rs edit 1 -n "Buy bread" -s done       # several changes at once
 ```
 
-Gives at least one of `--name`, `--description` or `--status`. Anything you leave out stays as it is.
+Give at least one of `--name`, `--description` or `--status`. Anything you leave out stays as it is.
 
 
 ### Mark A Task
@@ -80,15 +80,19 @@ todo_rs mark 1 -s undone    # not done
 ### Print Tasks
 
 ```sh 
-todo_rs print       # everything
-todo_rs print 2     # just task #2
+todo_rs print                   # everything
+todo_rs print 2                 # just task #2
+todo_rs print --filter done     # only finished tasks
+todo_rs print -f undone         # only what's unfinished tasks
 ```
+
+`--filter` takes `all`, `done` or `undone`, and default to `all`. You can't combine it with an ID.
 
 
 ### Search
 
 ```sh
-todo_rs search --text report                    # in names and description
+todo_rs search --text report                    # in names and descriptions
 todo_rs search --text report --name             # in names only
 todo_rs search --text friday --description      # in descriptions only
 todo_rs search -i 2                             # by ID
@@ -109,12 +113,12 @@ todo_rs remove 2
 
 ### Help
 
-Run `todo_rs --help` or `todo_rs <COMMAND> --help`, to see the available options. `todo_rs --version` shows the version.
+Run `todo_rs --help` or `todo_rs <COMMAND> --help` to see the available options. `todo_rs --version` shows the version.
 
 
 ## Where Your Tasks Are Saved
 
-Tasks are stored in `todo.json` **in the folder you run the command from**. Each folder therefore gets it's own list, which is handy for per-project to-dos. If your tasks seems to have vanished, check which folder you're in.
+Tasks are stored in `todo.json` **in the folder you run the command from**. Each folder therefore gets its own list, which is handy for per-project to-dos. If your tasks seem to have vanished, check which folder you're in.
 
 The file is created the first time you run a command that needs it. It looks like this:
 
@@ -129,16 +133,16 @@ The file is created the first time you run a command that needs it. It looks lik
 ]
 ```
 
-You can edit it by hand, as long as it's stays valid JSON.
+You can edit it by hand, as long as it stays valid JSON.
 
-A new task gets the highest current ID plus one, so if you remove the last task, it's number is used again.
+A new task gets the highest current ID plus one, so if you remove the last task, its number is used again.
 
 
 ## Project Layout
 
 | File | What's in it |
 | ---- | --- |
-| `src/main.rs` | The `Task` type and what ech command does |
+| `src/main.rs` | The `Task` type and what each command does |
 | `src/command.rs` | Command arguments and options |
 | `src/file.rs` | Loading and saving `todo.json` |
 | `src/help.rs` | Search, printing and ID numbering |

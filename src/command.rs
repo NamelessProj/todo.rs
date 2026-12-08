@@ -6,6 +6,13 @@ pub enum Status {
     Undone,
 }
 
+#[derive(Clone, Debug, ValueEnum)]
+pub enum Filter {
+    All,
+    Done,
+    Undone,
+}
+
 #[derive(Args, Debug)]
 pub struct Add {
     /// The name of the task to add
@@ -50,8 +57,12 @@ pub struct Remove {
 
 #[derive(Args, Debug)]
 pub struct Print {
-    /// Optional ID of the task to print. If not provided, all tasks will be prints.
+    /// Optional ID of the task to print. If not provided, all tasks will be printed.
     pub id: Option<u32>,
+
+    /// Which tasks to list
+    #[arg(long, short, value_enum, default_value_t = Filter::All, conflicts_with = "id")]
+    pub filter: Filter,
 }
 
 #[derive(Args, Debug)]
