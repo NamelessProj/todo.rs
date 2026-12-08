@@ -13,16 +13,16 @@ cd todo.rs
 cargo install --path .
 ```
 
-This gives you a `todo_rs` command. If you'd rather not install it, run it from the project folder with `cargo run --` followed by the command, for example `cargo run -- print`.
+This gives you a `todors` command. If you'd rather not install it, run it from the project folder with `cargo run --` followed by the command, for example `cargo run -- print`.
 
 
 ## A Quick Tour
 
 ```sh
-$ todo_rs add "Buy milk"
-$ todo_rs add "Write the report" --description "Due Friday"
-$ todo_rs mark 1
-$ todo_rs print
+$ todors add "Buy milk"
+$ todors add "Write the report" --description "Due Friday"
+$ todors mark 1
+$ todors print
 [x] #1 Buy milk
 [ ] #2 Write the report
     Due Friday
@@ -38,7 +38,7 @@ $ todo_rs print
 | `add <NAME>` | Add a task |
 | `edit <ID>` | Change a task's name, description or status |
 | `mark <ID>` | Mark a task as done or not done |
-| `print [ID]` | Show your taks, or just one |
+| `print [ID]` | Show your tasks, or just one |
 | `search` | Find tasks by ID or text |
 | `remove <ID>` | Delete a task |
 
@@ -48,9 +48,9 @@ A status is either `done` or `undone`.
 ### Add A Task
 
 ```sh
-todo_rs add "Call the dentist"
-todo_rs add "Call the dentist" -d "Ask about Tuesday"
-todo_rs add "Water the plant" -s done       # already done
+todors add "Call the dentist"
+todors add "Call the dentist" -d "Ask about Tuesday"
+todors add "Water the plant" -s done       # already done
 ```
 
 New tasks are not done unless you say otherwise.
@@ -59,10 +59,10 @@ New tasks are not done unless you say otherwise.
 ### Edit A Task
 
 ```sh
-todo_rs edit 1 --name "Buy oat milk"
-todo_rs edit 1 -d "Two cartons"
-todo_rs edit 1 -s undone
-todo_rs edit 1 -n "Buy bread" -s done       # several changes at once
+todors edit 1 --name "Buy oat milk"
+todors edit 1 -d "Two cartons"
+todors edit 1 -s undone
+todors edit 1 -n "Buy bread" -s done       # several changes at once
 ```
 
 Give at least one of `--name`, `--description` or `--status`. Anything you leave out stays as it is.
@@ -71,31 +71,31 @@ Give at least one of `--name`, `--description` or `--status`. Anything you leave
 ### Mark A Task
 
 ```sh
-todo_rs mark 1              # done
-todo_rs mark 1 -s done      # also done
-todo_rs mark 1 -s undone    # not done
+todors mark 1              # done
+todors mark 1 -s done      # also done
+todors mark 1 -s undone    # not done
 ```
 
 
 ### Print Tasks
 
 ```sh 
-todo_rs print                   # everything
-todo_rs print 2                 # just task #2
-todo_rs print --filter done     # only finished tasks
-todo_rs print -f undone         # only what's unfinished tasks
+todors print                   # everything
+todors print 2                 # just task #2
+todors print --filter done     # only finished tasks
+todors print -f undone         # only unfinished tasks
 ```
 
-`--filter` takes `all`, `done` or `undone`, and default to `all`. You can't combine it with an ID.
+`--filter` takes `all`, `done` or `undone`, and defaults to `all`. You can't combine it with an ID.
 
 
 ### Search
 
 ```sh
-todo_rs search --text report                    # in names and descriptions
-todo_rs search --text report --name             # in names only
-todo_rs search --text friday --description      # in descriptions only
-todo_rs search -i 2                             # by ID
+todors search --text report                    # in names and descriptions
+todors search --text report --name             # in names only
+todors search --text friday --description      # in descriptions only
+todors search -i 2                             # by ID
 ```
 
 Text search ignores case and matches parts of words. Search by `--id` or by `--text`, one at a time. `--name` and `--description` only work with `--text`.
@@ -104,7 +104,7 @@ Text search ignores case and matches parts of words. Search by `--id` or by `--t
 ### Remove A Task
 
 ```sh
-todo_rs remove 2
+todors remove 2
 ```
 
 > [!WARNING]
@@ -113,7 +113,7 @@ todo_rs remove 2
 
 ### Help
 
-Run `todo_rs --help` or `todo_rs <COMMAND> --help` to see the available options. `todo_rs --version` shows the version.
+Run `todors --help` or `todors <COMMAND> --help` to see the available options. `todors --version` shows the version.
 
 
 ## Where Your Tasks Are Saved

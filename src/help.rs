@@ -20,7 +20,7 @@ pub fn search<'a>(tasks: &'a [super::Task], q: &Search) -> Vec<&'a super::Task> 
 
 pub fn print_tasks(tasks: &[super::Task]) {
     if tasks.is_empty() {
-        println!("No tasks yet.");
+        println!("No matching tasks.");
         return;
     }
 
